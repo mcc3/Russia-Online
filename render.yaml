@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ubop-weekly-reports
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    plan: free
+    envVars:
+      - key: DISCORD_WEBHOOK_URL
+        sync: false
